@@ -1,0 +1,41 @@
+{
+  "name": "com.poetix.sdk",
+  "version": "1.0.0",
+  "displayName": "Poetix SDK",
+  "description": "Plays stories written in Poetix inside Unity: a ready-made dialogue box with six themes and six layouts, conversations that start without code, story variables, saving, and updates from the Poetix app.",
+  "unity": "2021.3",
+  "dependencies": {
+    "com.unity.ugui": "1.0.0",
+    "com.unity.textmeshpro": "3.0.6",
+    "com.unity.inputsystem": "1.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.physics2d": "1.0.0"
+  },
+  "documentationUrl": "https://www.poetix.app/docs/unity-quickstart",
+  "changelogUrl": "CHANGELOG.md",
+  "keywords": [
+    "poetix",
+    "dialogue",
+    "narrative",
+    "story",
+    "interactive-fiction",
+    "branching",
+    "visual-novel",
+    "rpg"
+  ],
+  "author": {
+    "name": "Poetix",
+    "url": "https://www.poetix.app"
+  },
+  "samples": [
+    {
+      "displayName": "Quickstart Demo",
+      "description": "The Unity Quickstart with every step done: a Dialogue Box, a Talking Character and a small story, with no Poetix account needed. Open the scene and press Play.",
+      "path": "Samples~/Quickstart Demo"
+    }
+  ]
+}

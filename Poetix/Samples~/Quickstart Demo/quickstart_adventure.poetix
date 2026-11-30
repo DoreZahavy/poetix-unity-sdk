@@ -1,0 +1,279 @@
+{
+  "formatVersion": 1,
+  "story": {
+    "_id": "story_quickstart_001",
+    "title": "Quickstart: The Village Elder",
+    "logline": "A short conversation that shows lines, choices, variables and conditions.",
+    "synopsis": "A traveler arrives in a village at dusk and talks to its elder, who can share some coin and asks for help with the quiet woods past the old tower.",
+    "elevatorPitch": "The Poetix SDK sample: one character, one story, no code.",
+    "thumbnail": "dark_fantasy_background.jpg",
+    "characters": [
+      {
+        "id": "char_elder_001",
+        "name": "Village Elder",
+        "description": "The old man who watches the road into the village.",
+        "img": ""
+      }
+    ],
+    "blackboard": [
+      {
+        "id": "var_gold_001",
+        "name": "Gold",
+        "type": "number",
+        "value": 50
+      },
+      {
+        "id": "var_accepted_quest_001",
+        "name": "Accepted Quest",
+        "type": "boolean",
+        "value": false
+      }
+    ],
+    "scenes": [
+      {
+        "id": "scene_village_001",
+        "name": "The Village"
+      }
+    ],
+    "enableVoiceover": false,
+    "enableCharacters": true,
+    "enableI18n": false,
+    "createdAt": 1760211737130,
+    "updatedAt": 1760818830351,
+    "deletedAt": null
+  },
+  "beats": [
+    {
+      "_id": "beat_welcome_001",
+      "name": "Elder - Welcome",
+      "autoChoice": false,
+      "lines": [
+        {
+          "id": "line_welcome_1",
+          "order": "a0",
+          "txt": "Evening, traveler. You've walked a long road to reach our village.",
+          "logic": "&&",
+          "conditions": [],
+          "results": [],
+          "characterId": "char_elder_001"
+        },
+        {
+          "id": "line_welcome_2",
+          "order": "a1",
+          "txt": "You carry {{Gold}} gold. Not much, for the road ahead.",
+          "logic": "&&",
+          "conditions": [],
+          "results": [],
+          "characterId": "char_elder_001"
+        }
+      ],
+      "choices": [
+        {
+          "id": "choice_001",
+          "order": "a0",
+          "txt": "What's on the road ahead?",
+          "logic": "&&",
+          "conditions": [],
+          "results": [],
+          "nextBeatId": "beat_lore_001"
+        },
+        {
+          "id": "choice_002",
+          "order": "a1",
+          "txt": "Could you spare some coin?",
+          "logic": "&&",
+          "conditions": [
+            {
+              "storyVarId": "var_gold_001",
+              "operator": "<",
+              "value": 75
+            }
+          ],
+          "results": [],
+          "nextBeatId": "beat_gift_001"
+        },
+        {
+          "id": "choice_003",
+          "order": "a2",
+          "txt": "I'll be on my way.",
+          "logic": "&&",
+          "conditions": [],
+          "results": [],
+          "nextBeatId": "beat_farewell_001"
+        }
+      ],
+      "storyId": "story_quickstart_001",
+      "sceneId": "scene_village_001"
+    },
+    {
+      "_id": "beat_lore_001",
+      "name": "Elder - Peril Lore",
+      "autoChoice": false,
+      "lines": [
+        {
+          "id": "line_lore_1",
+          "order": "a0",
+          "txt": "Past the old tower, the woods have gone quiet. No birds, no wind.",
+          "logic": "&&",
+          "conditions": [],
+          "results": [],
+          "characterId": "char_elder_001"
+        },
+        {
+          "id": "line_lore_2",
+          "order": "a1",
+          "txt": "Someone should go and see why. Will you?",
+          "logic": "&&",
+          "conditions": [
+            {
+              "storyVarId": "var_accepted_quest_001",
+              "operator": "==",
+              "value": false
+            }
+          ],
+          "results": [],
+          "characterId": "char_elder_001"
+        },
+        {
+          "id": "line_lore_3",
+          "order": "a2",
+          "txt": "You already said you'd go. The woods won't wait forever.",
+          "logic": "&&",
+          "conditions": [
+            {
+              "storyVarId": "var_accepted_quest_001",
+              "operator": "==",
+              "value": true
+            }
+          ],
+          "results": [],
+          "characterId": "char_elder_001"
+        }
+      ],
+      "choices": [
+        {
+          "id": "choice_004",
+          "order": "a0",
+          "txt": "I'll go.",
+          "logic": "&&",
+          "conditions": [
+            {
+              "storyVarId": "var_accepted_quest_001",
+              "operator": "==",
+              "value": false
+            }
+          ],
+          "results": [],
+          "nextBeatId": "beat_quest_accepted_001"
+        },
+        {
+          "id": "choice_005",
+          "order": "a1",
+          "txt": "Not today.",
+          "logic": "&&",
+          "conditions": [],
+          "results": [],
+          "nextBeatId": "beat_farewell_001"
+        }
+      ],
+      "storyId": "story_quickstart_001",
+      "sceneId": "scene_village_001"
+    },
+    {
+      "_id": "beat_gift_001",
+      "name": "Elder - Coin Gift",
+      "autoChoice": false,
+      "lines": [
+        {
+          "id": "line_gift_1",
+          "order": "a0",
+          "txt": "Here. It's not much, but it's honest.",
+          "logic": "&&",
+          "conditions": [],
+          "results": [
+            {
+              "storyVarId": "var_gold_001",
+              "action": "increment",
+              "value": 25
+            }
+          ],
+          "characterId": "char_elder_001"
+        },
+        {
+          "id": "line_gift_2",
+          "order": "a1",
+          "txt": "The elder presses a few coins into your hand.",
+          "logic": "&&",
+          "conditions": [],
+          "results": []
+        },
+        {
+          "id": "line_gift_3",
+          "order": "a2",
+          "txt": "Now you carry {{Gold}} gold. Spend it well.",
+          "logic": "&&",
+          "conditions": [],
+          "results": [],
+          "characterId": "char_elder_001"
+        }
+      ],
+      "choices": [
+        {
+          "id": "choice_006",
+          "order": "a0",
+          "txt": "Thank you.",
+          "logic": "&&",
+          "conditions": [],
+          "results": [],
+          "nextBeatId": "beat_farewell_001"
+        }
+      ],
+      "storyId": "story_quickstart_001",
+      "sceneId": "scene_village_001"
+    },
+    {
+      "_id": "beat_quest_accepted_001",
+      "name": "Elder - Quest Accepted",
+      "autoChoice": false,
+      "lines": [
+        {
+          "id": "line_quest_1",
+          "order": "a0",
+          "txt": "Then go carefully, and come back to tell me what you find.",
+          "logic": "&&",
+          "conditions": [],
+          "results": [
+            {
+              "storyVarId": "var_accepted_quest_001",
+              "action": "set",
+              "value": true
+            }
+          ],
+          "characterId": "char_elder_001"
+        }
+      ],
+      "choices": [],
+      "storyId": "story_quickstart_001",
+      "sceneId": "scene_village_001"
+    },
+    {
+      "_id": "beat_farewell_001",
+      "name": "Elder - Farewell",
+      "autoChoice": false,
+      "lines": [
+        {
+          "id": "line_farewell_1",
+          "order": "a0",
+          "txt": "Safe roads, traveler. Come back if you need advice.",
+          "logic": "&&",
+          "conditions": [],
+          "results": [],
+          "characterId": "char_elder_001"
+        }
+      ],
+      "choices": [],
+      "storyId": "story_quickstart_001",
+      "sceneId": "scene_village_001"
+    }
+  ]
+}
