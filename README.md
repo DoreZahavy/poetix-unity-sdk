@@ -1,6 +1,6 @@
 # Poetix SDK for Unity
 
-[![CI](https://github.com/lyon100/poetix-unity/actions/workflows/ci.yml/badge.svg)](https://github.com/lyon100/poetix-unity/actions/workflows/ci.yml)
+[![CI](https://github.com/DoreZahavy/poetix-unity-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/DoreZahavy/poetix-unity-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
 ![Unity 2021.3+](https://img.shields.io/badge/Unity-2021.3%2B-blue.svg)
 
@@ -25,10 +25,10 @@ Play stories written in [Poetix](https://www.poetix.app) inside your Unity game.
 In Unity, open **Window > Package Manager**, click **+**, choose **Add package from git URL...** and paste:
 
 ```text
-https://github.com/lyon100/poetix-unity.git?path=Poetix
+https://github.com/DoreZahavy/poetix-unity-sdk.git?path=Poetix
 ```
 
-Or download `com.poetix.sdk-<version>.tgz` from [Releases](https://github.com/lyon100/poetix-unity/releases), put it in your project folder (next to `Assets`), and in the Package Manager choose **+ > Add package from tarball...**. Keep the file there: Unity installs the package from it.
+Or download `com.poetix.sdk-<version>.tgz` from [Releases](https://github.com/DoreZahavy/poetix-unity-sdk/releases), put it in your project folder (next to `Assets`), and in the Package Manager choose **+ > Add package from tarball...**. Keep the file there: Unity installs the package from it.
 
 ## Quickstart
 
@@ -89,7 +89,7 @@ The Unity tests are in `Poetix/Tests/`. Add `"testables": ["com.poetix.sdk"]` to
 
 ## Feedback
 
-Found a bug or missing something? [Open an issue](https://github.com/lyon100/poetix-unity/issues). The SDK is new, and reports from real projects shape what comes next.
+Found a bug or missing something? [Open an issue](https://github.com/DoreZahavy/poetix-unity-sdk/issues). The SDK is new, and reports from real projects shape what comes next.
 
 ## License
 

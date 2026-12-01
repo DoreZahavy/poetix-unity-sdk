@@ -12,10 +12,10 @@ Play stories written in [Poetix](https://www.poetix.app) inside your Unity game:
 In **Window > Package Manager**, click **+**, choose **Add package from git URL...** and paste:
 
 ```text
-https://github.com/lyon100/poetix-unity.git?path=Poetix
+https://github.com/DoreZahavy/poetix-unity-sdk.git?path=Poetix
 ```
 
-Or download `com.poetix.sdk-<version>.tgz` from [Releases](https://github.com/lyon100/poetix-unity/releases), put it in your project folder (next to `Assets`), and in the Package Manager choose **+ > Add package from tarball...**. Keep the file there: Unity installs the package from it.
+Or download `com.poetix.sdk-<version>.tgz` from [Releases](https://github.com/DoreZahavy/poetix-unity-sdk/releases), put it in your project folder (next to `Assets`), and in the Package Manager choose **+ > Add package from tarball...**. Keep the file there: Unity installs the package from it.
 
 ## Sample
 

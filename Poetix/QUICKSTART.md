@@ -13,7 +13,7 @@ Want to see it working first? After installing, select **Poetix SDK** in the Pac
 3. Paste this address and click **Add**:
 
 ```text
-https://github.com/lyon100/poetix-unity.git?path=Poetix
+https://github.com/DoreZahavy/poetix-unity-sdk.git?path=Poetix
 ```
 
 A **Poetix** menu appears under **Tools**.

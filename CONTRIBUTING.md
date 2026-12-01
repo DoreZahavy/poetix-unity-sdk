@@ -15,8 +15,8 @@ The story rules must match the Poetix app's simulator. A change to how stories p
 You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), and Unity 2021.3 or newer for changes outside Core.
 
 ```bash
-git clone https://github.com/lyon100/poetix-unity.git
-cd poetix-unity
+git clone https://github.com/DoreZahavy/poetix-unity-sdk.git
+cd poetix-unity-sdk
 dotnet test Poetix.sln -c Release
 ```
 
@@ -25,7 +25,7 @@ To work on the package in a Unity project, reference your clone in that project'
 ```json
 {
   "dependencies": {
-    "com.poetix.sdk": "file:../../poetix-unity/Poetix"
+    "com.poetix.sdk": "file:../../poetix-unity-sdk/Poetix"
   }
 }
 ```
@@ -47,7 +47,7 @@ dotnet test Poetix.sln -c Release
 
 ## Questions
 
-Open an [issue](https://github.com/lyon100/poetix-unity/issues) using one of the templates.
+Open an [issue](https://github.com/DoreZahavy/poetix-unity-sdk/issues) using one of the templates.
 
 ## Making a release
 
