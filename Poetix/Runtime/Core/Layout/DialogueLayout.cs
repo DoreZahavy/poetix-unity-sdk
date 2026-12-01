@@ -30,12 +30,46 @@ namespace PoetixSDK.Core.Layout
         Manual,
     }
 
-    public enum BoxPosition { Bottom, Top, Center }
+    /// <summary>Where the dialogue box sits on the screen.</summary>
+    public enum BoxPosition
+    {
+        /// <summary>At the bottom of the screen.</summary>
+        Bottom,
 
-    public enum BoxWidth { Wide, Compact, Full }
+        /// <summary>At the top of the screen.</summary>
+        Top,
 
-    public enum BoxHeight { Normal, Short, Tall }
+        /// <summary>In the middle of the screen.</summary>
+        Center,
+    }
 
+    /// <summary>How wide the dialogue box is.</summary>
+    public enum BoxWidth
+    {
+        /// <summary>A wide box, centered (1200 layout units).</summary>
+        Wide,
+
+        /// <summary>A narrower box, centered (900 layout units).</summary>
+        Compact,
+
+        /// <summary>The full width of the screen, less a small margin at each side.</summary>
+        Full,
+    }
+
+    /// <summary>How tall the dialogue box is.</summary>
+    public enum BoxHeight
+    {
+        /// <summary>The usual height.</summary>
+        Normal,
+
+        /// <summary>Shorter than usual; the in-box portrait shrinks to fit.</summary>
+        Short,
+
+        /// <summary>Taller than usual, for longer lines.</summary>
+        Tall,
+    }
+
+    /// <summary>Where the player's choices are shown.</summary>
     public enum ChoicePlacement
     {
         /// <summary>Stacked above the box (below it when the box is at the top).</summary>
@@ -51,8 +85,26 @@ namespace PoetixSDK.Core.Layout
         CenterScreen,
     }
 
-    public enum PortraitPlacement { Left, Right, None, LargeLeft, LargeRight }
+    /// <summary>Where the speaker's portrait is shown.</summary>
+    public enum PortraitPlacement
+    {
+        /// <summary>In the box, at its left.</summary>
+        Left,
 
+        /// <summary>In the box, at its right.</summary>
+        Right,
+
+        /// <summary>No portrait.</summary>
+        None,
+
+        /// <summary>A large standing portrait at the left of the box.</summary>
+        LargeLeft,
+
+        /// <summary>A large standing portrait at the right of the box.</summary>
+        LargeRight,
+    }
+
+    /// <summary>Where the speaker's name is shown.</summary>
     public enum NamePlacement
     {
         /// <summary>Inside the box, above the line.</summary>
@@ -65,17 +117,38 @@ namespace PoetixSDK.Core.Layout
         EdgeCenter,
     }
 
-    public enum DialogueTextAlignment { Left, Center }
+    /// <summary>How the name and line are aligned in the box.</summary>
+    public enum DialogueTextAlignment
+    {
+        /// <summary>Aligned to the left.</summary>
+        Left,
+
+        /// <summary>Centered.</summary>
+        Center,
+    }
 
     /// <summary>A layout's settings (engine-agnostic copy of the Dialogue Box's layout settings).</summary>
     public sealed class DialogueLayoutOptions
     {
+        /// <summary>Where the box sits on the screen.</summary>
         public BoxPosition Box { get; set; } = BoxPosition.Bottom;
+
+        /// <summary>How wide the box is.</summary>
         public BoxWidth Width { get; set; } = BoxWidth.Wide;
+
+        /// <summary>How tall the box is.</summary>
         public BoxHeight Height { get; set; } = BoxHeight.Normal;
+
+        /// <summary>Where the choices are shown.</summary>
         public ChoicePlacement Choices { get; set; } = ChoicePlacement.AboveBox;
+
+        /// <summary>Where the speaker's portrait is shown.</summary>
         public PortraitPlacement Portrait { get; set; } = PortraitPlacement.Left;
+
+        /// <summary>Where the speaker's name is shown.</summary>
         public NamePlacement Name { get; set; } = NamePlacement.Inside;
+
+        /// <summary>How the name and line are aligned.</summary>
         public DialogueTextAlignment Alignment { get; set; } = DialogueTextAlignment.Left;
 
         /// <summary>Whether the panel is drawn. Without it only the name and line show, outlined so they read over the game.</summary>
@@ -126,6 +199,8 @@ namespace PoetixSDK.Core.Layout
             return LayoutPreset.Custom;
         }
 
+        /// <summary>Whether every setting matches <paramref name="other"/>'s.</summary>
+        /// <param name="other">The settings to compare with.</param>
         public bool Equals(DialogueLayoutOptions other) =>
             Box == other.Box && Width == other.Width && Height == other.Height && Choices == other.Choices &&
             Portrait == other.Portrait && Name == other.Name && Alignment == other.Alignment && ShowPanel == other.ShowPanel;
@@ -134,30 +209,59 @@ namespace PoetixSDK.Core.Layout
     /// <summary>A 2D value (engine-agnostic Vector2).</summary>
     public readonly struct LayoutVector : IEquatable<LayoutVector>
     {
+        /// <summary>The horizontal value.</summary>
         public float X { get; }
+
+        /// <summary>The vertical value.</summary>
         public float Y { get; }
 
+        /// <summary>A vector with these values.</summary>
+        /// <param name="x">The horizontal value.</param>
+        /// <param name="y">The vertical value.</param>
         public LayoutVector(float x, float y)
         {
             X = x;
             Y = y;
         }
 
+        /// <summary>Whether both values are within 0.001 of <paramref name="other"/>'s.</summary>
+        /// <param name="other">The vector to compare with.</param>
         public bool Equals(LayoutVector other) => Math.Abs(X - other.X) < 0.001f && Math.Abs(Y - other.Y) < 0.001f;
+
+        /// <inheritdoc/>
         public override bool Equals(object? obj) => obj is LayoutVector other && Equals(other);
+
+        /// <inheritdoc/>
         public override int GetHashCode() => HashCode.Combine(X, Y);
+
+        /// <inheritdoc/>
         public override string ToString() => $"({X}, {Y})";
     }
 
     /// <summary>A RectTransform's placement: anchors, pivot, position and size, in layout units (1920x1080 reference).</summary>
     public readonly struct LayoutRect
     {
+        /// <summary>The lower-left anchor, as a fraction of the parent's size.</summary>
         public LayoutVector AnchorMin { get; }
+
+        /// <summary>The upper-right anchor, as a fraction of the parent's size.</summary>
         public LayoutVector AnchorMax { get; }
+
+        /// <summary>The point the rect is positioned and sized around, as a fraction of its own size.</summary>
         public LayoutVector Pivot { get; }
+
+        /// <summary>The pivot's offset from the anchors (anchoredPosition).</summary>
         public LayoutVector Position { get; }
+
+        /// <summary>The size, or how much bigger than the anchors it is when they are apart (sizeDelta).</summary>
         public LayoutVector Size { get; }
 
+        /// <summary>A placement with these values.</summary>
+        /// <param name="anchorMin">The lower-left anchor.</param>
+        /// <param name="anchorMax">The upper-right anchor.</param>
+        /// <param name="pivot">The pivot.</param>
+        /// <param name="position">The pivot's offset from the anchors.</param>
+        /// <param name="size">The size (sizeDelta).</param>
         public LayoutRect(LayoutVector anchorMin, LayoutVector anchorMax, LayoutVector pivot, LayoutVector position, LayoutVector size)
         {
             AnchorMin = anchorMin;
@@ -240,6 +344,7 @@ namespace PoetixSDK.Core.Layout
         /// <summary>Space kept free at the left and right of the name and line for the portrait (in the box, or a large one in front of it).</summary>
         public float TextInsetLeft { get; set; }
 
+        /// <summary>Space kept free at the right of the name and line for the portrait (see <see cref="TextInsetLeft"/>).</summary>
         public float TextInsetRight { get; set; }
 
         /// <summary>The name plate's anchor, pivot and position inside the text area (its size follows the name).</summary>
@@ -248,6 +353,7 @@ namespace PoetixSDK.Core.Layout
         /// <summary>Distance from the text area's top to the line (room for the name when it is inside).</summary>
         public float LineTop { get; set; }
 
+        /// <summary>How the name and line are aligned.</summary>
         public DialogueTextAlignment Alignment { get; set; }
 
         /// <summary>The panel is drawn; without it the name and line are outlined to read over the game.</summary>
@@ -260,24 +366,61 @@ namespace PoetixSDK.Core.Layout
     /// </summary>
     public static class DialogueLayoutCalculator
     {
+        /// <summary>Space between the box and the top or bottom edge of the screen.</summary>
         public const float ScreenMargin = 30f;
+
+        /// <summary>Space between a full-width box and each side of the screen.</summary>
         public const float FullWidthMargin = 40f;
+
+        /// <summary>Width of a Wide box.</summary>
         public const float WideWidth = 1200f;
+
+        /// <summary>Width of a Compact box.</summary>
         public const float CompactWidth = 900f;
+
+        /// <summary>Height of the reference resolution.</summary>
         public const float ReferenceHeight = 1080f;
+
+        /// <summary>Height of a Normal box.</summary>
         public const float NormalHeight = 270f;
+
+        /// <summary>Height of a Short box.</summary>
         public const float ShortHeight = 190f;
+
+        /// <summary>Height of a Tall box.</summary>
         public const float TallHeight = 320f;
+
+        /// <summary>Space between the box and the choice list.</summary>
         public const float ChoiceGap = 20f;
+
+        /// <summary>Widest a choice list above the box or in the middle of the screen gets.</summary>
         public const float ChoiceListWidth = 800f;
+
+        /// <summary>Width of a choice list at the side.</summary>
         public const float SideListWidth = 560f;
+
+        /// <summary>Largest size of the portrait in the box.</summary>
         public const float PortraitSize = 190f;
+
+        /// <summary>Smallest size of the portrait in the box.</summary>
         public const float MinPortraitSize = 60f;
+
+        /// <summary>Space between a portrait and the text beside it.</summary>
         public const float PortraitTextGap = 35f;
+
+        /// <summary>Widest a large standing portrait gets.</summary>
         public const float LargePortraitWidth = 480f;
+
+        /// <summary>Tallest a large standing portrait gets.</summary>
         public const float LargePortraitHeight = 760f;
+
+        /// <summary>Space between the name and the line.</summary>
         public const float NameGap = 6f;
+
+        /// <summary>Height of the name plate without a theme.</summary>
         public const float DefaultNamePlateHeight = 44f;
+
+        /// <summary>Least space kept above the line when the name is on the box's edge.</summary>
         public const float EdgeNameRoom = 6f;
 
         /// <summary>How far a name on the box's edge reaches above (and into) the box with the default name plate.</summary>
@@ -297,6 +440,7 @@ namespace PoetixSDK.Core.Layout
         /// <summary>Panel width for a width setting (Full has no fixed width).</summary>
         public static float WidthOf(BoxWidth width) => width == BoxWidth.Compact ? CompactWidth : WideWidth;
 
+        /// <summary>Where each part of the box goes for a layout, with the default sizes except the top padding.</summary>
         /// <param name="options">The layout.</param>
         /// <param name="contentPaddingTop">The theme's space between the panel's top edge and its contents; a name on the edge is lifted by it.</param>
         public static DialogueLayoutResult Calculate(DialogueLayoutOptions options, float contentPaddingTop)
@@ -306,6 +450,7 @@ namespace PoetixSDK.Core.Layout
             return Calculate(options, metrics);
         }
 
+        /// <summary>Where each part of the box goes for a layout, making room for the theme's sizes.</summary>
         /// <param name="options">The layout.</param>
         /// <param name="metrics">The theme's sizes the layout makes room for.</param>
         public static DialogueLayoutResult Calculate(DialogueLayoutOptions options, DialogueLayoutMetrics metrics)
@@ -430,6 +575,8 @@ namespace PoetixSDK.Core.Layout
         /// shape, so a square or wide image stands on the box instead of floating in a tall empty slot.
         /// </summary>
         /// <param name="room">The most the portrait takes (<see cref="DialogueLayoutResult.LargePortraitRect"/>'s size).</param>
+        /// <param name="imageWidth">The portrait image's width.</param>
+        /// <param name="imageHeight">The portrait image's height.</param>
         public static LayoutVector FitLargePortrait(LayoutVector room, float imageWidth, float imageHeight)
         {
             if (imageWidth <= 0f || imageHeight <= 0f) return room;

@@ -1,4 +1,4 @@
-# Left out of the release tarball: the .NET Core tests and local build output.
+the# Left out of the release tarball: the .NET Core tests and local build output.
 Tests~/
 .artifacts/
 bin/
