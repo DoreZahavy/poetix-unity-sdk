@@ -6,9 +6,9 @@
 
 <!-- TODO before launch: a 15-second GIF of one line shown in all six themes. -->
 
-Play stories written in [Poetix](https://www.poetix.app) inside your Unity game. Write branching dialogue in the browser, test every path there, then bring it into Unity with a ready-made dialogue box, or drive your own UI from code.
+Play stories written in [Poetix](https://poetix.app/?utm_source=github&utm_content=unity_sdk_readme) inside your Unity game. Write branching dialogue in the browser, test every path there, then bring it into Unity with a ready-made dialogue box, or drive your own UI from code.
 
-**[Documentation](https://www.poetix.app/docs/unity-quickstart)** · **[Get Poetix (free)](https://www.poetix.app)** · **[API Reference](https://www.poetix.app/docs/unity-api-reference)**
+**[Documentation](https://www.poetix.app/docs/unity-quickstart?utm_source=github&utm_content=unity_sdk_readme)** · **[Get Poetix (free)](https://poetix.app/?utm_source=github&utm_content=unity_sdk_readme)** · **[API Reference](https://www.poetix.app/docs/unity-api-reference?utm_source=github&utm_content=unity_sdk_readme)**
 
 ## What you get
 
@@ -38,7 +38,7 @@ Or download `com.poetix.sdk-<version>.tgz` from [Releases](https://github.com/Do
 4. Right-click your character in the Hierarchy and choose **Poetix > Talking Character**. Pick the beat it starts from.
 5. Press Play, walk up to the character and press **E**.
 
-The [Unity Quickstart](https://www.poetix.app/docs/unity-quickstart) walks through each step with screenshots. [QUICKSTART.md](Poetix/QUICKSTART.md) has the same steps offline.
+The [Unity Quickstart](https://www.poetix.app/docs/unity-quickstart?utm_source=github&utm_content=unity_sdk_readme) walks through each step with screenshots. [QUICKSTART.md](Poetix/QUICKSTART.md) has the same steps offline.
 
 ## From code
 
@@ -52,7 +52,7 @@ Poetix.SetVar("Gold", gold + 10);          // change it
 string save = Poetix.SaveState();          // store this with your save game
 ```
 
-Poetix never pauses your game or freezes your player by itself. It tells you when a conversation is playing, and your game decides. See [Controlling Dialogue from Code](https://www.poetix.app/docs/unity-scripting) and [Building Your Own Dialogue UI](https://www.poetix.app/docs/unity-custom-ui).
+Poetix never pauses your game or freezes your player by itself. It tells you when a conversation is playing, and your game decides. See [Controlling Dialogue from Code](https://www.poetix.app/docs/unity-scripting?utm_source=github&utm_content=unity_sdk_readme) and [Building Your Own Dialogue UI](https://www.poetix.app/docs/unity-custom-ui?utm_source=github&utm_content=unity_sdk_readme).
 
 ## Requirements
 
